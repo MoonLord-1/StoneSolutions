@@ -38,16 +38,21 @@ public class Proyecto {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private EstadoDePago estadoPago;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private ProyectoEstado estado = ProyectoEstado.PENDIENTE;
 
 
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;
 
+    public EstadoDePago calcularEstadoPago() {
+        if (montoPagado.compareTo(BigDecimal.ZERO) <= 0) {
+            return EstadoDePago.PENDIENTE;
+        }
+        if (montoPagado.compareTo(precioCobrar) >= 0) {
+            return EstadoDePago.COMPLETO;
+        }
+        return EstadoDePago.PARCIAL;
+    }
 
 
 

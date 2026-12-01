@@ -1,7 +1,7 @@
 package com.yeirel.stonesolutions.entidades;
 
 public enum EstadoDePago {
-    PENDENTE,
+    PENDIENTE,
     COMPLETO,
-    CANCELADO
+    PARCIAL
 }

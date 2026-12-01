@@ -15,6 +15,7 @@ public interface ProyectoMapper {
     @Mapping(target = "id", ignore = true)
     Proyecto toEntity(ProyectoRequest proyectoRequest);
 
+    @Mapping(target = "estadoPago", expression = "java(proyecto.calcularEstadoPago())")
     ProyectoResponse toResponse(Proyecto proyecto);
 
     @Mapping(target = "id", ignore = true)
