@@ -5,6 +5,7 @@ import com.yeirel.stonesolutions.dto.material.MaterialResponse;
 import com.yeirel.stonesolutions.service.MaterialService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,18 +32,18 @@ public class MaterialController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public MaterialResponse crearMaterial(@Valid @RequestBody MaterialRequest materialRequest){
-        MaterialResponse materialResponse = materialService.guardarMaterial(materialRequest);
-        return materialResponse;
+        return materialService.guardarMaterial(materialRequest);
     }
 
     @PutMapping("/{id}")
     public MaterialResponse actualizarMaterial(@PathVariable Long id, @Valid @RequestBody MaterialRequest materialRequest){
-        MaterialResponse materialResponse = materialService.actualizarMaterial(id,materialRequest);
-        return materialResponse;
+        return materialService.actualizarMaterial(id,materialRequest);
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminarMaterialPorId(@PathVariable Long id){
         materialService.eliminarMaterial(id);
     }

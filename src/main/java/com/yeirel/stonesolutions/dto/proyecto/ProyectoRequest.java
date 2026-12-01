@@ -26,7 +26,12 @@ public record ProyectoRequest(
         @NotNull
         LocalDateTime fechaInicio,
 
-
         LocalDateTime fechaFin
 ) {
+
+        public ProyectoRequest {
+                nombre = nombre == null ? null : nombre.trim();
+                cliente = cliente == null ? null : cliente.trim();
+                direccion = direccion == null ? null : direccion.trim();
+        }
 }

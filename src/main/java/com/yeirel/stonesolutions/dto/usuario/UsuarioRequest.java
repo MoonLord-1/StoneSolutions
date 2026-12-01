@@ -20,4 +20,9 @@ public record UsuarioRequest(
         @NotNull
         UsuarioRoles rol
 ) {
+
+        public UsuarioRequest {
+                nombre = nombre == null ? null : nombre.trim();
+                passwordHash = passwordHash == null ? null : passwordHash.trim();
+        }
 }

@@ -18,4 +18,9 @@ public record MaterialRequest(
         @NotNull
         @PositiveOrZero(message = "Los numeros deben ser positivos.")
         Integer stockMinimo) {
+
+        public MaterialRequest {
+                nombre = nombre == null ? null : nombre.trim();
+                unidad = unidad == null ? null : unidad.trim();
+        }
 }
