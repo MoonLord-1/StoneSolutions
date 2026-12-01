@@ -1,9 +1,9 @@
 package com.yeirel.stonesolutions.dto.material;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
+import org.springframework.security.core.parameters.P;
+
+import java.math.BigDecimal;
 
 public record MaterialRequest(
         @NotBlank(message = "No puede estar vacia la opcion.")
@@ -12,6 +12,11 @@ public record MaterialRequest(
         @NotBlank(message = "No puede estar vacia la opcion.")
         @Size( max = 100)
         String unidad,
+        @NotNull(message = "El precio es obligatorio.")
+        @PositiveOrZero(message = "El precio no puede ser negativo.")
+        @Digits(integer = 10, fraction = 2,
+                message = "El precio admite hasta 10 enteros y 2 decimales.")
+        BigDecimal precioUnitario,
         @NotNull
         @PositiveOrZero(message = "Los numeros deben ser positivos.")
         Integer stockActual,

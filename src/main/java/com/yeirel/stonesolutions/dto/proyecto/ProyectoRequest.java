@@ -21,9 +21,6 @@ public record ProyectoRequest(
         String direccion,
 
         @NotNull
-        ProyectoEstado estado,
-
-        @NotNull
         LocalDateTime fechaInicio,
 
         LocalDateTime fechaFin

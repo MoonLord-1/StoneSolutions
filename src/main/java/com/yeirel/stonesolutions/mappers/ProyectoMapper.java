@@ -8,6 +8,8 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.Mappings;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface ProyectoMapper {
     @Mapping(target = "id", ignore = true)
@@ -16,6 +18,8 @@ public interface ProyectoMapper {
     ProyectoResponse toResponse(Proyecto proyecto);
 
     @Mapping(target = "id", ignore = true)
-    void updateEntity(ProyectoRequest request, @MappingTarget Proyecto proyecto);
+    Proyecto updateEntity(ProyectoRequest request, @MappingTarget Proyecto proyecto);
+
+    List<ProyectoResponse> toResponseList(List<Proyecto> proyectos);
 
 }

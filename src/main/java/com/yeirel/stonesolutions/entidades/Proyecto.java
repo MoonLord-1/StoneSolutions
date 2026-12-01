@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -20,15 +21,29 @@ public class Proyecto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String nombre;
 
     private String cliente;
     private String direccion;
 
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal costoEstimado;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal precioCobrar;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal montoPagado = BigDecimal.ZERO;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ProyectoEstado estado;
+    private EstadoDePago estadoPago;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ProyectoEstado estado = ProyectoEstado.PENDIENTE;
+
 
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;
