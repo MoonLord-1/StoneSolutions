@@ -5,6 +5,7 @@ import com.yeirel.stonesolutions.dto.proyecto.ProyectoResponse;
 import com.yeirel.stonesolutions.entidades.Proyecto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.Mappings;
 
 @Mapper(componentModel = "spring")
@@ -13,5 +14,8 @@ public interface ProyectoMapper {
     Proyecto toEntity(ProyectoRequest proyectoRequest);
 
     ProyectoResponse toResponse(Proyecto proyecto);
+
+    @Mapping(target = "id", ignore = true)
+    void updateEntity(ProyectoRequest request, @MappingTarget Proyecto proyecto);
 
 }
