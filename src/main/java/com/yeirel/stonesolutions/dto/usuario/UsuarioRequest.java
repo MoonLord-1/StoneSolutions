@@ -16,13 +16,12 @@ public record UsuarioRequest(
         String email,
         @NotBlank(message = "No puede estar vacia la opcion.")
         @Size( min = 8, max = 100)
-        String passwordHash,
+        String password,
         @NotNull
         UsuarioRoles rol
 ) {
 
         public UsuarioRequest {
                 nombre = nombre == null ? null : nombre.trim();
-                passwordHash = passwordHash == null ? null : passwordHash.trim();
         }
 }

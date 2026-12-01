@@ -45,7 +45,7 @@ public class MaterialService {
     @Transactional
     public MaterialResponse guardarMaterial(MaterialRequest materialRequest) {
 
-        if (materialesRepository.existsByNombreIgnoreCase(materialRequest.nombre().trim())) {
+        if (materialesRepository.existsByNombreIgnoreCase(materialRequest.nombre())) {
             throw new ConflictException("Ya existe un material con el nombre " + materialRequest.nombre());
         }
         return materialMapper.toResponse(materialesRepository.save(materialMapper.toEntity(materialRequest)));
@@ -54,8 +54,8 @@ public class MaterialService {
     @Transactional
     public MaterialResponse actualizarMaterial(Long id,MaterialRequest materialRequest) {
         Material material = buscarMaterial(id);
-        if (!material.getNombre().equalsIgnoreCase(materialRequest.nombre().trim())) {
-            if (materialesRepository.existsByNombreIgnoreCase(materialRequest.nombre().trim())) {
+        if (!material.getNombre().equalsIgnoreCase(materialRequest.nombre())) {
+            if (materialesRepository.existsByNombreIgnoreCase(materialRequest.nombre())) {
                 throw new ConflictException("Ya existe un material con el nombre " + materialRequest.nombre());
             }
         }
