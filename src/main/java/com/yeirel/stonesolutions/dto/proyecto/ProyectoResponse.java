@@ -16,7 +16,6 @@ public record ProyectoResponse(
         BigDecimal precioCobrar,
         BigDecimal montoPagado,
         EstadoDePago estadoPago,
-        BigDecimal gananciaEstimada,
         LocalDateTime fechaInicio,
         LocalDateTime fechaFin) {
 }

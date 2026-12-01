@@ -13,12 +13,16 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ProyectoMapper {
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "montoPagado", source = "montoPagado", defaultValue = "0")
     Proyecto toEntity(ProyectoRequest proyectoRequest);
 
     @Mapping(target = "estadoPago", expression = "java(proyecto.calcularEstadoPago())")
     ProyectoResponse toResponse(Proyecto proyecto);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "montoPagado", ignore = true)
     Proyecto updateEntity(ProyectoRequest request, @MappingTarget Proyecto proyecto);
 
     List<ProyectoResponse> toResponseList(List<Proyecto> proyectos);
