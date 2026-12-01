@@ -52,7 +52,7 @@ public class MaterialService {
     }
 
     @Transactional
-    public MaterialResponse actualizarMaterial(MaterialRequest materialRequest, Long id) {
+    public MaterialResponse actualizarMaterial(Long id,MaterialRequest materialRequest) {
         Material material = buscarMaterial(id);
         if (!material.getNombre().equalsIgnoreCase(materialRequest.nombre().trim())) {
             if (materialesRepository.existsByNombreIgnoreCase(materialRequest.nombre().trim())) {
