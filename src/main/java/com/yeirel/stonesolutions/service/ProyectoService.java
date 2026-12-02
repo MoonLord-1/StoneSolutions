@@ -66,12 +66,12 @@ public class ProyectoService {
             throw new ConflictException("No se puede registrar un pago en un proyecto cancelado.");
         }
 
-        BigDecimal nuevoTotal = proyecto.getMontoPagado().add(pagoRequest.montoPagado());
+        BigDecimal nuevoTotal = proyecto.getMontoPagado().add(pagoRequest.monto());
 
         if (nuevoTotal.compareTo(proyecto.getPrecioCobrar()) > 0) {
             BigDecimal saldo = proyecto.getPrecioCobrar().subtract(proyecto.getMontoPagado());
             throw new BadRequestException("El pago supera el saldo pendiente. Saldo: " + saldo
-                    + ", pago recibido: " + pagoRequest.montoPagado() + ".");
+                    + ", pago recibido: " + pagoRequest.monto() + ".");
         }
 
         proyecto.setMontoPagado(nuevoTotal);
