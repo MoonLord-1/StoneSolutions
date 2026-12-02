@@ -48,5 +48,24 @@ public class GlobalErrorHandler {
 
         return new MensajeError("Datos inválidos", errores);
     }
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public MensajeError handleDataIntegrityViolationException( DataIntegrityViolationException ex){
+        log.warn("Violación de integridad de datos: {}", ex.getMessage());
+        return new MensajeError("El registro está en uso o ya existe.");
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public MensajeError handleHttpMessageNotReadableException( HttpMessageNotReadableException ex){
+        return new MensajeError("El cuerpo de la petición no es válido o está mal formado.");
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public MensajeError handleMethodArgumentTypeMismatchException( MethodArgumentTypeMismatchException ex){
+        MensajeError resMsg = new MensajeError(ex.getMessage());
+        return resMsg;
+    }
 
 }
