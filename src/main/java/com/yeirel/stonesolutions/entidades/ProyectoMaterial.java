@@ -1,7 +1,5 @@
 package com.yeirel.stonesolutions.entidades;
 
-import com.yeirel.stonesolutions.entidades.Material;
-import com.yeirel.stonesolutions.entidades.Proyecto;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

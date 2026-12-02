@@ -49,7 +49,7 @@ public class ProyectoController {
 
     @PatchMapping("/{id}/estado")
     public ProyectoResponse cambiarEstadoProyecto(@PathVariable Long id, @Valid @RequestBody EstadoRequest estadoRequest){
-        return proyectoService.cambiarEstado(id,estadoRequest);
+        return proyectoService.cambiarEstado(id,estadoRequest.estado());
     }
 
 

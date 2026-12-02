@@ -1,6 +1,6 @@
 package com.yeirel.stonesolutions.dto.proyecto;
 
-import com.yeirel.stonesolutions.entidades.ProyectoEstado;
+
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;

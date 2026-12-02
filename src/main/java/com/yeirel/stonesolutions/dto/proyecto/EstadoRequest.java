@@ -4,6 +4,6 @@ import com.yeirel.stonesolutions.entidades.ProyectoEstado;
 import jakarta.validation.constraints.NotNull;
 
 public record EstadoRequest (
-        @NotNull
+        @NotNull(message = "El estado no debe ser nulo.")
         ProyectoEstado estado
 ){}
