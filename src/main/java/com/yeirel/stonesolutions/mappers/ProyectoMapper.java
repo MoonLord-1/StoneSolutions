@@ -6,7 +6,7 @@ import com.yeirel.stonesolutions.entidades.Proyecto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-import org.mapstruct.Mappings;
+
 
 import java.util.List;
 

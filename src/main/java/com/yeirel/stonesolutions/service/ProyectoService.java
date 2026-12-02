@@ -1,5 +1,6 @@
 package com.yeirel.stonesolutions.service;
 
+
 import com.yeirel.stonesolutions.dto.proyecto.PagoRequest;
 import com.yeirel.stonesolutions.dto.proyecto.ProyectoRequest;
 import com.yeirel.stonesolutions.dto.proyecto.ProyectoResponse;
@@ -118,7 +119,7 @@ public class ProyectoService {
         Proyecto proyecto = obtenerProyecto(id);
         ProyectoEstado actual = proyecto.getEstado();
 
-        if (nuevoEstado == ProyectoEstado.CANCELADO) {
+        if (nuevoEstado== ProyectoEstado.CANCELADO) {
             throw new BadRequestException("Para cancelar un proyecto use la operación de cancelación.");
         }
         if (actual == nuevoEstado) {
