@@ -28,8 +28,7 @@ public class MaterialService {
 
     @Transactional(readOnly = true)
     public MaterialResponse obtenerMaterialPorId(Long id) {
-        Material material = buscarMaterial(id);
-        return materialMapper.toResponse(material);
+        return materialMapper.toResponse(buscarMaterial(id));
     }
 
     @Transactional(readOnly = true)
@@ -64,8 +63,7 @@ public class MaterialService {
 
     @Transactional
     public void eliminarMaterial(Long id) {
-        Material material = buscarMaterial(id);
-        materialesRepository.delete(material);
+        materialesRepository.delete(buscarMaterial(id));
     }
 
 
