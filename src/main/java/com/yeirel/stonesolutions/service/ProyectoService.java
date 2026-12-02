@@ -1,5 +1,6 @@
 package com.yeirel.stonesolutions.service;
 
+import com.yeirel.stonesolutions.dto.proyecto.EstadoRequest;
 import com.yeirel.stonesolutions.dto.proyecto.PagoRequest;
 import com.yeirel.stonesolutions.dto.proyecto.ProyectoRequest;
 import com.yeirel.stonesolutions.dto.proyecto.ProyectoResponse;
@@ -114,20 +115,20 @@ public class ProyectoService {
     );
 
     @Transactional
-    public ProyectoResponse cambiarEstado(Long id, ProyectoEstado nuevoEstado) {
+    public ProyectoResponse cambiarEstado(Long id, EstadoRequest nuevoEstado) {
         Proyecto proyecto = obtenerProyecto(id);
         ProyectoEstado actual = proyecto.getEstado();
 
-        if (nuevoEstado == ProyectoEstado.CANCELADO) {
+        if (nuevoEstado.estado() == ProyectoEstado.CANCELADO) {
             throw new BadRequestException("Para cancelar un proyecto use la operación de cancelación.");
         }
-        if (actual == nuevoEstado) {
+        if (actual == nuevoEstado.estado()) {
             throw new ConflictException("El proyecto ya está en estado " + actual + ".");
         }
-        if (!TRANSICIONES.get(actual).contains(nuevoEstado)) {
-            throw new ConflictException("No se puede pasar de " + actual + " a " + nuevoEstado + ".");
+        if (!TRANSICIONES.get(actual).contains(nuevoEstado.estado())) {
+            throw new ConflictException("No se puede pasar de " + actual + " a " + nuevoEstado.estado() + ".");
         }
-        proyecto.setEstado(nuevoEstado);
+        proyecto.setEstado(nuevoEstado.estado());
         return proyectoMapper.toResponse(proyecto);
     }
 }
