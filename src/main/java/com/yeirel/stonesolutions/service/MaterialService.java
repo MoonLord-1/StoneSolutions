@@ -3,6 +3,7 @@ package com.yeirel.stonesolutions.service;
 import com.yeirel.stonesolutions.dto.material.MaterialRequest;
 import com.yeirel.stonesolutions.dto.material.MaterialResponse;
 import com.yeirel.stonesolutions.entidades.Material;
+import com.yeirel.stonesolutions.exceptions.BadRequestException;
 import com.yeirel.stonesolutions.exceptions.ConflictException;
 import com.yeirel.stonesolutions.exceptions.ResourceNotFoundException;
 import com.yeirel.stonesolutions.mappers.MaterialMapper;
@@ -69,6 +70,14 @@ public class MaterialService {
             throw new ConflictException("Stock insuficiente para descontar la cantidad solicitada.");
         }
         material.setStockActual(material.getStockActual()-cantidadDescontada);
+        materialesRepository.save(material);
+    }
+
+    public void devolverMaterial(Material material, int cantidadDevuelta){
+        if (cantidadDevuelta <= 0) {
+            throw new BadRequestException("La cantidad a devolver debe ser mayor que cero.");
+        }
+        material.setStockActual(material.getStockActual()+cantidadDevuelta);
         materialesRepository.save(material);
     }
 

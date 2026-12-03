@@ -124,6 +124,17 @@ public class ProyectoService {
         }
         proyectosRepository.save(proyecto);
     }
+    void cancelar(Proyecto proyecto) {
+        ProyectoEstado estado = proyecto.getEstado();
+
+        if (estado == ProyectoEstado.CANCELADO) {
+            throw new ConflictException("El proyecto ya está cancelado.");
+        }
+        if (estado == ProyectoEstado.INICIADO || estado == ProyectoEstado.FINALIZADO) {
+            throw new ConflictException("No se puede cancelar un proyecto " + estado + ".");
+        }
+        proyecto.setEstado(ProyectoEstado.CANCELADO);
+    }
 
     @Transactional
     public ProyectoResponse cambiarEstado(Long id, ProyectoEstado nuevoEstado) {
