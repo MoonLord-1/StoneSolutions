@@ -67,7 +67,7 @@ public class GlobalErrorHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public MensajeError handleMethodArgumentTypeMismatchException( MethodArgumentTypeMismatchException ex){
-        MensajeError resMsg = new MensajeError(ex.getMessage());
+        MensajeError resMsg = new MensajeError("El URL es invalido.");//ex.getMessage());
         return resMsg;
     }
 
