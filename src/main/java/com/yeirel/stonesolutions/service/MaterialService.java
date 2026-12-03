@@ -7,6 +7,7 @@ import com.yeirel.stonesolutions.exceptions.ConflictException;
 import com.yeirel.stonesolutions.exceptions.ResourceNotFoundException;
 import com.yeirel.stonesolutions.mappers.MaterialMapper;
 import com.yeirel.stonesolutions.repository.MaterialesRepository;
+import com.yeirel.stonesolutions.repository.ProyectoMaterialRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,7 @@ import java.util.List;
 public class MaterialService {
 
     private final MaterialesRepository materialesRepository;
+    private final ProyectoMaterialRepository proyectoMaterialRepository;
     private final MaterialMapper materialMapper;
 
 
@@ -36,7 +38,7 @@ public class MaterialService {
         return materialMapper.toResponseList(materialesRepository.findConStockBajo());
     }
 
-    private Material buscarMaterial(Long id) {
+     Material buscarMaterial(Long id) {
         return materialesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Material no encontrado con el id " + id));
     }
@@ -61,9 +63,22 @@ public class MaterialService {
         return materialMapper.toResponse(materialesRepository.save(materialMapper.updateEntity(materialRequest, material)));
     }
 
+    public void descontarStock(Material material, int cantidadDescontada){
+
+        if (material.getStockActual()<cantidadDescontada){
+            throw new ConflictException("Stock insuficiente para descontar la cantidad solicitada.");
+        }
+        material.setStockActual(material.getStockActual()-cantidadDescontada);
+        materialesRepository.save(material);
+    }
+
     @Transactional
     public void eliminarMaterial(Long id) {
-        materialesRepository.delete(buscarMaterial(id));
+        Material material = buscarMaterial(id);
+        if(proyectoMaterialRepository.existsByMaterialId(id)){
+            throw new ConflictException("El material con el id " + id + " está asignado a un proyecto, no se puede elimnar.");
+        }
+        materialesRepository.delete(material);
     }
 
 

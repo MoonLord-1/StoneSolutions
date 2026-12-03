@@ -27,7 +27,7 @@ public class ProyectoService {
     private final ProyectoMapper proyectoMapper;
 
 
-    private Proyecto obtenerProyecto(Long idProyecto) {
+     Proyecto obtenerProyecto(Long idProyecto) {
         return proyectosRepository.findById(idProyecto)
                 .orElseThrow(() -> new ResourceNotFoundException("Proyecto no encontrado con el id: " + idProyecto));
     }
@@ -113,6 +113,17 @@ public class ProyectoService {
             ProyectoEstado.FINALIZADO, Set.of(),
             ProyectoEstado.CANCELADO, Set.of()
     );
+
+    void iniciarProyecto(Proyecto proyecto) {
+
+        if (proyecto.getEstado() == ProyectoEstado.CANCELADO || proyecto.getEstado() == ProyectoEstado.FINALIZADO) {
+            throw new ConflictException("No se pueden añadir materiales a un proyecto " + proyecto.getEstado() + ".");
+        }
+        if (proyecto.getEstado() == ProyectoEstado.PENDIENTE) {
+            proyecto.setEstado(ProyectoEstado.INICIADO);
+        }
+        proyectosRepository.save(proyecto);
+    }
 
     @Transactional
     public ProyectoResponse cambiarEstado(Long id, ProyectoEstado nuevoEstado) {

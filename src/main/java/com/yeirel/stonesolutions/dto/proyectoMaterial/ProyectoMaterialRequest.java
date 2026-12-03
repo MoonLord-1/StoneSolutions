@@ -10,7 +10,7 @@ public record ProyectoMaterialRequest(
         @NotNull
         Long idMaterial,
         @NotNull
-        @Positive(message = "Los numeros deben ser positivos.")
+        @Positive(message = "Los numeros deben ser mayores a 0.")
         Integer cantidadUsada
 ) {
 }
